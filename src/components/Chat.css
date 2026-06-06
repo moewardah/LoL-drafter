@@ -1,0 +1,351 @@
+/* LoL color tokens */
+:root {
+  --lol-bg-deep: #010a13;
+  --lol-bg-panel: #0a1428;
+  --lol-bg-inset: #091020;
+  --lol-gold-light: #f0e6d3;
+  --lol-gold-mid: #c8aa6e;
+  --lol-gold-dark: #785a28;
+  --lol-gold-dim: #463714;
+  --lol-blue-pale: #c3d0d9;
+  --lol-blue-muted: #5b7593;
+  --lol-border: #1e2d3f;
+}
+
+/* ─── Page ─────────────────────────────────────── */
+.chat-wrapper {
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--lol-bg-deep);
+  background-image:
+    radial-gradient(
+      ellipse 80% 50% at 50% 0%,
+      rgba(10, 20, 40, 0.9) 0%,
+      transparent 70%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 39px,
+      rgba(200, 170, 110, 0.03) 40px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 39px,
+      rgba(200, 170, 110, 0.03) 40px
+    );
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 60px 16px 0;
+  font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+/* ─── Panel (chamfered corners = LoL signature) ── */
+.chat-panel {
+  width: 100%;
+  max-width: 680px;
+  background: var(--lol-bg-panel);
+  border: 1px solid var(--lol-gold-dark);
+  /* 12px chamfer top-right and bottom-left, classic LoL panel shape */
+  clip-path: polygon(
+    0 0,
+    calc(100% - 18px) 0,
+    100% 18px,
+    100% 100%,
+    18px 100%,
+    0 calc(100% - 18px)
+  );
+  position: relative;
+  padding: 2px;
+}
+
+/* gold gradient frame behind the clip-path */
+.chat-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    var(--lol-gold-mid) 0%,
+    var(--lol-gold-dark) 40%,
+    var(--lol-gold-dim) 60%,
+    var(--lol-gold-dark) 100%
+  );
+  clip-path: inherit;
+  z-index: 0;
+}
+
+.chat-panel-inner {
+  position: relative;
+  z-index: 1;
+  background: var(--lol-bg-panel);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 17px) 0,
+    100% 17px,
+    100% 100%,
+    17px 100%,
+    0 calc(100% - 17px)
+  );
+  padding: 2em 1.75em;
+}
+
+/* ─── Fieldset / Legend ──────────────────────────── */
+.chat-fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chat-legend {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 1.75em;
+  position: relative;
+}
+
+.chat-legend-text {
+  display: inline-block;
+  position: relative;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--lol-gold-mid);
+  text-shadow:
+    0 0 12px rgba(200, 170, 110, 0.5),
+    0 0 30px rgba(200, 170, 110, 0.15);
+  padding: 0 0.909em;
+}
+
+/* decorative lines flanking the title */
+.chat-legend-text::before,
+.chat-legend-text::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--lol-gold-dark));
+}
+
+.chat-legend-text::before {
+  right: 100%;
+  background: linear-gradient(90deg, transparent, var(--lol-gold-dark));
+}
+
+.chat-legend-text::after {
+  left: 100%;
+  background: linear-gradient(90deg, var(--lol-gold-dark), transparent);
+}
+
+/* ─── AI Response area ───────────────────────────── */
+.ai-response-label {
+  font-size: 0.625rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--lol-blue-muted);
+  margin-bottom: 0.6em;
+  display: block;
+}
+
+.ai-response {
+  min-height: 40vh;
+  max-height: 40vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--lol-bg-inset);
+  border: 1px solid var(--lol-border);
+  border-left: 2px solid var(--lol-gold-dark);
+  padding: 0.933em 1.067em;
+  margin-bottom: 1.333em;
+  color: var(--lol-blue-pale);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  position: relative;
+  box-shadow: inset 0 2px 12px rgba(1, 10, 19, 0.8);
+}
+
+/* ─── Loading animation ──────────────────────────── */
+.ai-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 100%;
+  min-height: inherit;
+  padding: 2em 0;
+}
+
+.ai-loading span {
+  display: block;
+  width: 10px;
+  height: 10px;
+  background: var(--lol-gold-mid);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  animation: lol-pulse 1.2s ease-in-out infinite;
+  box-shadow: 0 0 8px rgba(200, 170, 110, 0.6);
+}
+
+.ai-loading span:nth-child(2) { animation-delay: 0.2s; }
+.ai-loading span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes lol-pulse {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+    background: var(--lol-gold-light);
+    box-shadow: 0 0 16px rgba(200, 170, 110, 0.9);
+  }
+}
+
+.ai-response::-webkit-scrollbar,
+.chat-textarea::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ai-response::-webkit-scrollbar-track,
+.chat-textarea::-webkit-scrollbar-track {
+  background: var(--lol-bg-deep);
+}
+
+.ai-response::-webkit-scrollbar-thumb,
+.chat-textarea::-webkit-scrollbar-thumb {
+  background: var(--lol-gold-dark);
+  border-radius: 0;
+}
+
+.ai-response::-webkit-scrollbar-thumb:hover,
+.chat-textarea::-webkit-scrollbar-thumb:hover {
+  background: var(--lol-gold-mid);
+}
+
+
+/* ─── Textarea ───────────────────────────────────── */
+.input-label {
+  font-size: 0.625rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--lol-blue-muted);
+  margin-bottom: 0.6em;
+  display: block;
+}
+
+.chat-textarea {
+  width: 100%;
+  min-height: 90px;
+  resize: none;
+  background: var(--lol-bg-inset);
+  border: 1px solid var(--lol-gold-dim);
+  color: var(--lol-gold-light);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  padding: 0.8em 0.933em;
+  box-sizing: border-box;
+  outline: none;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+  box-shadow: inset 0 2px 8px rgba(1, 10, 19, 0.6);
+}
+
+.chat-textarea::placeholder {
+  color: var(--lol-blue-muted);
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.chat-textarea:focus {
+  border-color: var(--lol-gold-mid);
+  box-shadow:
+    inset 0 2px 8px rgba(1, 10, 19, 0.6),
+    0 0 0 1px var(--lol-gold-dim),
+    0 0 16px rgba(200, 170, 110, 0.12);
+}
+
+/* ─── Send button ────────────────────────────────── */
+.chat-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1em;
+  margin-top: 1em;
+}
+
+.chat-error {
+  flex: 1;
+  font-size: 0.6875rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #c0392b;
+  background: rgba(192, 57, 43, 0.08);
+  border: 1px solid rgba(192, 57, 43, 0.3);
+  border-left: 2px solid #c0392b;
+  padding: 0.5em 0.75em;
+  text-shadow: 0 0 8px rgba(192, 57, 43, 0.4);
+}
+
+.send-button {
+  position: relative;
+  background: linear-gradient(180deg, #c89b3c 0%, #785a28 50%, #5c3f0a 100%);
+  color: var(--lol-bg-deep);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  border: none;
+  padding: 1em 2.667em;
+  cursor: pointer;
+  /* chamfered top-right corner */
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  transition:
+    filter 180ms ease,
+    transform 120ms ease;
+  box-shadow: 0 2px 10px rgba(120, 90, 40, 0.5);
+}
+
+.send-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    transparent 60%
+  );
+  clip-path: inherit;
+  pointer-events: none;
+}
+
+.send-button:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 18px rgba(200, 170, 110, 0.4);
+}
+
+.send-button:active {
+  transform: translateY(1px);
+  filter: brightness(0.9);
+  box-shadow: 0 1px 6px rgba(120, 90, 40, 0.4);
+}
+
+/* ─── Divider between response and input ─────────── */
+.chat-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--lol-gold-dim) 20%,
+    var(--lol-gold-dim) 80%,
+    transparent
+  );
+  margin: 1.25em 0;
+}
