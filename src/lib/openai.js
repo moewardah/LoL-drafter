@@ -1,6 +1,6 @@
 import OpenAI from 'openai';
 
-const aiClient = new OpenAI({
+export const aiClient = new OpenAI({
   baseURL: import.meta.env.VITE_AI_URL,
   apiKey: import.meta.env.VITE_AI_KEY,
   dangerouslyAllowBrowser: true,
@@ -43,14 +43,11 @@ Your output must be in structured Markdown.`,
 export const messages = [];
 messages.push(sysMsg);
 
-const requestBody = {
+export const requestBody = {
   model: import.meta.env.VITE_AI_MODEL,
   temperature: 0.3,
   max_tokens: 1000,
+  frequency_penalty: 0,
   messages: messages,
-};
-
-export const getResponse = async () => {
-  const response = await aiClient.chat.completions.create(requestBody);
-  return response.choices[0].message;
+  stream: true,
 };
